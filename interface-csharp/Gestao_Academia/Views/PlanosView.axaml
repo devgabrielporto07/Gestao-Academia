@@ -1,80 +1,140 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestao_Academia.ViewModels"
+             xmlns:m="using:Gestao_Academia.Models"
              x:Class="Gestao_Academia.Views.PlanosView"
              x:DataType="vm:PlanosViewModel">
 
-    <Design.DataContext>
-        <vm:PlanosViewModel/>
-    </Design.DataContext>
+  <Design.DataContext>
+    <vm:PlanosViewModel/>
+  </Design.DataContext>
 
-    <UserControl.Styles>
-        <Style Selector="Border.cartao">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#E3E3E3"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="Padding" Value="16"/>
-        </Style>
-        <Style Selector="TextBlock.rotulo">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="#666666"/>
-        </Style>
-        <Style Selector="TextBlock.valor">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-        </Style>
-    </UserControl.Styles>
+  <UserControl.Styles>
+    <Style Selector="Border.cartao">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E3E3E3"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="16"/>
+    </Style>
 
-    <DockPanel>
-        <!-- 1 Titulo-->
-         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
-            <TextBlock Text="Planos" FontSize="22" FontWeight="SemiBold"/>
-            <TextBlock Text="Selecione um plano na tabela e clique em Escolher plano" Foreground="Gray"/>
-         </StackPanel>
+    <!-- Caixa de cada aluno: VERMELHA (sem plano) por padrão... -->
+    <Style Selector="Border.caixaAluno">
+      <Setter Property="Background" Value="#FEF2F2"/>
+      <Setter Property="BorderBrush" Value="#FCA5A5"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="10,8"/>
+    </Style>
+    <Style Selector="TextBlock.status">
+      <Setter Property="Foreground" Value="#B91C1C"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
 
-         <!--2 Plano escolhido(embaixo)-->
-         <Border Classes="cartao" DockPanel.Dock="Bottom" Margin="0,16,0,0">
-            <StackPanel Spacing="10">
-                <TextBlock Text="O plano escolhido foi o:" FontWeight="SemiBold"/>
-                <Grid ColumnDefinitions="*,*,*,*">
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Classes="rotulo" Text="Plano"/>
-                        <TextBlock Classes="valor" Text="{Binding PlanoEscolhido.Nome,FallbackValue='-'}"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="1">
-                        <TextBlock Classes="rotulo" Text="Valor total"/>
-                        <TextBlock Classes="valor" Text="{Binding PlanoEscolhido.ValorTexto,FallbackValue='-'}"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="3">
-                        <TextBlock Classes="rotulo" Text="Valor por mês"/>
-                        <TextBlock Classes="valor" Text="{Binding PlanoEscolhido.ValorMensalTexto, FallbackValue='-'}"/>
-                    </StackPanel>
-                </Grid>
+    <!-- ...e VERDE quando a classe "complano" está ligada -->
+    <Style Selector="Border.caixaAluno.complano">
+      <Setter Property="Background" Value="#F0FDF4"/>
+      <Setter Property="BorderBrush" Value="#86EFAC"/>
+    </Style>
+    <Style Selector="TextBlock.status.complano">
+      <Setter Property="Foreground" Value="#15803D"/>
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel>
+
+    <!-- Título -->
+    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Planos" FontSize="22" FontWeight="SemiBold"/>
+      <TextBlock Text="Clique em um aluno para ver os planos dele. Para dar um plano: clique no aluno, no plano e em Escolher."
+                 Foreground="Gray"/>
+    </StackPanel>
+
+    <Grid ColumnDefinitions="270,16,*">
+
+      <!-- ESQUERDA: caixa com os alunos cadastrados -->
+      <Border Classes="cartao" Grid.Column="0">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="Alunos" FontWeight="SemiBold" Margin="0,0,0,6"/>
+
+          <!-- legenda -->
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,10">
+            <TextBlock Text="● Com plano" Foreground="#15803D" FontSize="12"/>
+            <TextBlock Text="● Sem plano" Foreground="#B91C1C" FontSize="12"/>
+          </StackPanel>
+
+          <ListBox ItemsSource="{Binding Alunos}" SelectedItem="{Binding AlunoSelecionado}"
+                   Background="Transparent">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="m:AlunoPlanoItem">
+                <Border Classes="caixaAluno" Classes.complano="{Binding TemPlano}">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Nome}" FontWeight="SemiBold"/>
+                    <TextBlock Classes="status" Classes.complano="{Binding TemPlano}"
+                               Text="{Binding StatusTexto}"/>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- DIREITA -->
+      <DockPanel Grid.Column="2">
+
+        <!-- Planos do aluno clicado (embaixo) -->
+        <Border Classes="cartao" DockPanel.Dock="Bottom" Margin="0,16,0,0">
+          <StackPanel Spacing="8">
+            <TextBlock Text="{Binding TituloDoAluno}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding AvisoDoAluno}" Foreground="#B91C1C"
+                       TextWrapping="Wrap" IsVisible="{Binding AvisoDoAluno, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+            <ItemsControl ItemsSource="{Binding PlanosDoAluno}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="m:PlanoItem">
+                  <Border Background="#F0FDF4" BorderBrush="#86EFAC" BorderThickness="1"
+                          CornerRadius="6" Padding="10,6" Margin="0,0,0,6">
+                    <Grid ColumnDefinitions="*,*,*,*">
+                      <TextBlock Grid.Column="0" Text="{Binding Nome}" FontWeight="SemiBold"/>
+                      <TextBlock Grid.Column="1" Text="{Binding ValorTexto}"/>
+                      <TextBlock Grid.Column="2" Text="{Binding DuracaoTexto}"/>
+                      <TextBlock Grid.Column="3" Text="{Binding ValorMensalTexto, StringFormat='{}{0} por mês'}"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- Tabela de planos do Porto + botão -->
+        <Border Classes="cartao">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,6">
+              <Button Content="Escolher plano para o aluno" Command="{Binding EscolherCommand}"
+                      Background="#F97316" Foreground="White"/>
             </StackPanel>
-         </Border>
+            <TextBlock DockPanel.Dock="Top" Text="{Binding Mensagem}" Foreground="#333333"
+                       TextWrapping="Wrap" Margin="0,0,0,8"/>
 
-         <!--3 Tabela de planos + botão-->
-         <Border Classes="cartao">
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
-                    <Button Content="Escolher Plano" Command="{Binding EscolherCommand}" Background="#F97316" Foreground="White"/>
-                    <TextBlock Text="{Binding Mensagem}" VerticalAlignment="Center" Foreground="#333333"/>
-                </StackPanel>
-                <DataGrid ItemsSource="{Binding Planos}"
-                        SelectedItem="{Binding PlanoSelecionada}"
-                        IsReadOnly="True"
-                        AutoGenerateColumns="False"
-                        GridLinesVisibility="Horizontal">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID"     Binding="{Binding id}"   Width="60"/>
-                    <DataGridTextColumn Header="Plano"  Binding="{Binding Nome}" Width="2*"/>
-                    <DataGridTextColumn Header="Valor Total"    Binding="{Binding ValorTexto}"   Width="*"/>
-                    <DataGridTextColumn Header="Duração"     Binding="{Binding DuracaoTexto}"   Width="*"/>
-                    <DataGridTextColumn Header="Valor por mês"     Binding="{Binding ValorMensalTexto}"   Width="*"/>
-                </DataGrid.Columns>
-                </DataGrid>
-            </DockPanel>
-         </Border>
-    </DockPanel>
+            <DataGrid ItemsSource="{Binding Planos}"
+                      SelectedItem="{Binding PlanoSelecionado}"
+                      IsReadOnly="True"
+                      AutoGenerateColumns="False"
+                      GridLinesVisibility="Horizontal">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"            Binding="{Binding Id}"               Width="60"/>
+                <DataGridTextColumn Header="Plano"         Binding="{Binding Nome}"             Width="*"/>
+                <DataGridTextColumn Header="Valor total"   Binding="{Binding ValorTexto}"       Width="*"/>
+                <DataGridTextColumn Header="Duração"       Binding="{Binding DuracaoTexto}"     Width="*"/>
+                <DataGridTextColumn Header="Valor por mês" Binding="{Binding ValorMensalTexto}" Width="1.3*"/>
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </Border>
+
+      </DockPanel>
+    </Grid>
+
+  </DockPanel>
 </UserControl>

@@ -8,15 +8,17 @@ public partial class MainViewModel : ViewModelBase
 {
     // Os serviços são criados UMA vez e reaproveitados.
     // Assim os dados não somem quando você troca de página.
-    private readonly IAlunoService _alunoService = new AlunoServiceFake();
+    private readonly IAlunoService _alunoService = new AlunoSericeNativo();
     private readonly IPlanoService _planoService = new PlanoServiceNativo();
+
+    private readonly PlanoAlunoService _planoDosAlunos = new();
 
     [ObservableProperty]
     public partial ViewModelBase PaginaAtual { get; set; }
 
     public MainViewModel()
     {
-        PaginaAtual = new AlunosViewModel(_alunoService);
+        PaginaAtual = new AlunosViewModel(_alunoService, _planoDosAlunos);
     }
 
     [RelayCommand]
@@ -24,8 +26,8 @@ public partial class MainViewModel : ViewModelBase
     {
         PaginaAtual = pagina switch
         {
-            "Alunos" => new AlunosViewModel(_alunoService),
-            "Planos" => new PlanosViewModel(_planoService),
+            "Alunos" => new AlunosViewModel(_alunoService, _planoDosAlunos),
+            "Planos" => new PlanosViewModel(_planoService, _alunoService, _planoDosAlunos),
             _ => PaginaAtual
         };
     }

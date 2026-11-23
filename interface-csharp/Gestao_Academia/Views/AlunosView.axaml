@@ -8,7 +8,6 @@
     <vm:AlunosViewModel/>
   </Design.DataContext>
 
-  <!-- Estilo dos "cartões" brancos -->
   <UserControl.Styles>
     <Style Selector="Border.cartao">
       <Setter Property="Background" Value="White"/>
@@ -26,20 +25,20 @@
 
   <DockPanel>
 
-    <!-- 1. Título -->
+    <!-- Título -->
     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
-      <TextBlock Text="Alunos" FontSize="22" FontWeight="SemiBold"/>
-      <TextBlock Text="Cadastre, pesquise e gerencie os alunos da academia" Foreground="Gray"/>
+      <TextBlock Text="Gestão de Alunos" FontSize="22" FontWeight="SemiBold"/>
+      <TextBlock Text="Cadastrar, listar, buscar, editar e remover alunos" Foreground="Gray"/>
     </StackPanel>
 
-    <!-- 2. Cartão do formulário -->
+    <!-- 1 - Cadastrar / 4 - Editar -->
     <Border Classes="cartao" DockPanel.Dock="Top" Margin="0,0,0,16">
       <StackPanel Spacing="12">
-        <TextBlock Text="Novo aluno" FontWeight="SemiBold"/>
+        <TextBlock Text="{Binding TituloFormulario}" FontWeight="SemiBold"/>
 
         <Grid ColumnDefinitions="2*,12,*,12,*">
           <StackPanel Grid.Column="0">
-            <TextBlock Classes="rotulo" Text="Nome completo"/>
+            <TextBlock Classes="rotulo" Text="Nome"/>
             <TextBox Text="{Binding Nome}" PlaceholderText="Ex.: Mariana Souza"/>
           </StackPanel>
           <StackPanel Grid.Column="2">
@@ -54,38 +53,45 @@
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
           <Button Content="Limpar" Command="{Binding LimparCommand}"/>
-          <Button Content="Salvar aluno" Command="{Binding SalvarCommand}"
+          <Button Content="{Binding TextoBotaoSalvar}" Command="{Binding SalvarCommand}"
                   Background="#F97316" Foreground="White"/>
         </StackPanel>
       </StackPanel>
     </Border>
 
-    <!-- 3. Cartão da lista (ocupa o resto do espaço) -->
+    <!-- 2 - Listar / 3 - Buscar / 4 - Editar / 5 - Remover -->
     <Border Classes="cartao">
       <DockPanel>
 
-        <!-- Barra de cima: pesquisa, remover, mensagem -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
-          <TextBox Width="280" Text="{Binding Pesquisa}" PlaceholderText="Pesquisar por nome ou CPF..."/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,6">
+          <TextBox Width="260" Text="{Binding Pesquisa}" PlaceholderText="Buscar por ID, CPF ou nome..."/>
+          <Button Content="Editar selecionado" Command="{Binding EditarCommand}"/>
           <Button Content="Remover selecionado" Command="{Binding RemoverCommand}" Foreground="#B91C1C"/>
-          <TextBlock Text="{Binding Mensagem}" VerticalAlignment="Center" Foreground="#555555"/>
         </StackPanel>
 
-        <!-- Tabela -->
-        <DataGrid ItemsSource="{Binding Alunos}"
-                  SelectedItem="{Binding AlunoSelecionado}"
-                  IsReadOnly="True"
-                  AutoGenerateColumns="False"
-                  GridLinesVisibility="Horizontal">
-          <DataGrid.Columns>
-            <DataGridTextColumn Header="ID"       Binding="{Binding Id}"       Width="60"/>
-            <DataGridTextColumn Header="Nome"     Binding="{Binding Nome}"     Width="2*"/>
-            <DataGridTextColumn Header="CPF"      Binding="{Binding Cpf}"      Width="150"/>
-            <DataGridTextColumn Header="Telefone" Binding="{Binding Telefone}" Width="150"/>
-            <DataGridTextColumn Header="Plano"    Binding="{Binding Plano}"    Width="110"/>
-            <DataGridTextColumn Header="Situação" Binding="{Binding Situacao}" Width="130"/>
-          </DataGrid.Columns>
-        </DataGrid>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Mensagem}" Foreground="#333333" Margin="0,0,0,8"/>
+
+        <Panel>
+          <DataGrid ItemsSource="{Binding Alunos}"
+                    SelectedItem="{Binding AlunoSelecionado}"
+                    IsReadOnly="True"
+                    AutoGenerateColumns="False"
+                    GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID"       Binding="{Binding Id}"       Width="60"/>
+              <DataGridTextColumn Header="Nome"     Binding="{Binding Nome}"     Width="2*"/>
+              <DataGridTextColumn Header="CPF"      Binding="{Binding Cpf}"      Width="150"/>
+              <DataGridTextColumn Header="Telefone" Binding="{Binding Telefone}" Width="150"/>
+              <DataGridTextColumn Header="Plano"    Binding="{Binding Plano}"    Width="*"/>
+              <DataGridTextColumn Header="Situação" Binding="{Binding Situacao}" Width="110"/>
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <!-- igual ao "Nenhum aluno ativo" do menu do Alfredo -->
+          <TextBlock Text="Nenhum aluno ativo cadastrado no momento."
+                     IsVisible="{Binding ListaVazia}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"/>
+        </Panel>
 
       </DockPanel>
     </Border>

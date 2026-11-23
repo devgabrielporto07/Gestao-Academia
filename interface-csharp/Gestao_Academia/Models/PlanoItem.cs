@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Gestao_Academia.Models;
 
-public record PlanoItem(int id, string Nome, double Valor, int DuracaoMeses)
+public record PlanoItem(int Id, string Nome, double Valor, int DuracaoMeses)
 {
     private static readonly  CultureInfo Brasil = new("pt-BR");
 

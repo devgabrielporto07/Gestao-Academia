@@ -9,5 +9,7 @@ public interface IAlunoService
 
     int Cadastrar(string nome, string cpf, string telefone);
 
+    int Editar(int id, string nome, string cpf, string telefone);
+
     int Remover(int id);
 }

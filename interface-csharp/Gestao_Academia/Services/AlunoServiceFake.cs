@@ -7,14 +7,12 @@ public class AlunoServiceFake : IAlunoService
 {
     private readonly  List<AlunoItem> _alunos = new()
     {
-      new(1, "João Pereira",  "111.222.313-31", "(83) 9913-2314", "Anual",   "Em dia"),
-      new(2, "Ana Lima",      "443.441.133-20","(83) 9242-5636", "Mensal",   "Pendente"),
-      new(3, "Carlos lima",   "313.459.531-01", "(83) 9842-5632", "Trimestral",  "Em dia"),
-      new(4, "Maria Luisa",   "222.667.448-90", "(83) 97424-5632", "-",     "Sem matricula"),
-      new(5, "Rafael Silva",  "444.111.445-24", "(83) 9942-1441", "Anual",    "Em dia"),
+      new(1, "João Pereira",  "111.222.313-31", "(83) 9913-2314", "-",   "Sem Plano"),
+      new(2, "Ana Lima",      "443.441.133-20","(83) 9242-5636", "-",   "Sem Plano"),
+      new(3, "Carlos lima",   "313.459.531-01", "(83) 9842-5632", "-",  "Sem Plano"),
     };
 
-    private int _proximoId = 6;
+    private int _proximoId = 4;
 
     public List<AlunoItem> Listar()
     {
@@ -38,6 +36,23 @@ public class AlunoServiceFake : IAlunoService
         _proximoId++;
         return novo.Id;
         }
+    }
+
+    public int Editar(int id, string nome, string cpf, string Telefone)
+    {
+        if(string.IsNullOrWhiteSpace(nome) || string.IsNullOrWhiteSpace(cpf))
+           return Codigos.ERRO_INVALIDO;
+
+        int posicao = _alunos.FindIndex(a => a.Id == id);
+        if (posicao < 0)
+            return Codigos.ERRO_NAO_ACHOU;
+
+        foreach(var aluno in _alunos)
+             if (aluno.Id != id  && aluno.Cpf == cpf.Trim())
+                 return Codigos.ERRO_DUPLICADO;
+
+        _alunos[posicao] = _alunos[posicao] with {Nome = nome.Trim(), Cpf = cpf.Trim(), Telefone = Telefone.Trim() };
+           return Codigos.OK;
     }
 
     public int Remover(int id)
