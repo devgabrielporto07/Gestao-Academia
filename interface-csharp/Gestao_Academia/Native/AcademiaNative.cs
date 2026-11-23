@@ -48,6 +48,34 @@ internal static class AcademiaNative
 
     [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
     public static extern  IntPtr aluno_telefone(int id);
+
+    // ----- frequencia.c (Kaynan) -----
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_registrar(int id_aluno, int dia, int mes, int ano, int hora, int minuto);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_contar_no_mes(int id_aluno, int mes, int ano);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_total();
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_id_aluno(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_dia(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_mes(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_ano(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_hora(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int frequencia_minuto(int posicao);
     public static string Texto(IntPtr ponteiro)
     {
         return Marshal.PtrToStringUTF8(ponteiro) ?? "";
