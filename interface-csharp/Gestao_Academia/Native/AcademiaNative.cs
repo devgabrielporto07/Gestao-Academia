@@ -98,6 +98,40 @@ internal static class AcademiaNative
 
     [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pagamento_pago(int id);
+
+    // ----- matriculas.c (Sara) -----
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_criar(
+        int aluno_id,
+        int plano_id,
+        [MarshalAs(UnmanagedType.LPUTF8Str)] string data_inicio);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_cancelar(int matricula_id);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_ativa_aluno(int aluno_id);     // função da Sara: id da matrícula ativa ou -1
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_total();
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_id(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_aluno_id(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_plano_id(int posicao);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern IntPtr matricula_data_inicio(int posicao);   // const char*
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern IntPtr matricula_data_fim(int posicao);      // const char*
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int matricula_ativa(int posicao);
     public static string Texto(IntPtr ponteiro)
     {
         return Marshal.PtrToStringUTF8(ponteiro) ?? "";

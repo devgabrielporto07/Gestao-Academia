@@ -43,11 +43,13 @@
           </StackPanel>
           <StackPanel Grid.Column="2">
             <TextBlock Classes="rotulo" Text="CPF"/>
-            <TextBox Text="{Binding Cpf}" PlaceholderText="000.000.000-00"/>
+            <TextBox Text="{Binding Cpf}" PlaceholderText="000.000.000-00" MaxLength="14"
+                     TextChanged="CampoCpf_TextChanged"/>
           </StackPanel>
           <StackPanel Grid.Column="4">
             <TextBlock Classes="rotulo" Text="Telefone"/>
-            <TextBox Text="{Binding Telefone}" PlaceholderText="(83) 99999-0000"/>
+            <TextBox Text="{Binding Telefone}" PlaceholderText="(83) 99999-0000" MaxLength="15"
+                     TextChanged="CampoTelefone_TextChanged"/>
           </StackPanel>
         </Grid>
 

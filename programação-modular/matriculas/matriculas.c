@@ -224,3 +224,114 @@ void menu_matriculas(void) {
 void matriculas_menu(void) {
     menu_matriculas();
 }
+
+// =========================================================================
+// Funções para integrar com o CSharp (sem printf e sem scanf)
+// As matriculas ficam nas posicoes 0 ate total-1 do vetor.
+// =========================================================================
+
+// cria a matricula e devolve o id dela (ou um codigo de erro negativo)
+// -1 = plano invalido | -2 = aluno nao encontrado ou inativo | -3 = aluno ja tem matricula ativa
+// -4 = limite atingido | -6 = data invalida (use AAAA-MM-DD)
+int matricula_criar(int aluno_id, int plano_id, const char *data_inicio)
+{
+    if (total_matriculas >= MAX_MATRICULAS)
+    {
+        return -4; // limite de matriculas atingido
+    }
+    if (!aluno_existe_e_ativo(aluno_id))
+    {
+        return -2; // aluno nao encontrado ou inativo
+    }
+    int duracao = plano_duracao(plano_id);
+    if (duracao <= 0)
+    {
+        return -1; // plano invalido
+    }
+    if (!data_valida(data_inicio))
+    {
+        return -6; // data invalida
+    }
+    if (buscar_matricula_ativa_aluno(aluno_id) != -1)
+    {
+        return -3; // aluno ja possui uma matricula ativa
+    }
+
+    Matricula m;
+    m.id = proximo_id++;
+    m.aluno_id = aluno_id;
+    m.plano_id = plano_id;
+    strcpy(m.data_inicio, data_inicio);
+    calcular_data_fim(data_inicio, duracao, m.data_fim);
+    m.ativa = 1;
+
+    matriculas[total_matriculas++] = m;
+    return m.id; // devolve o id gerado
+}
+
+// cancela a matricula pelo id: 0 = deu certo, -1 = ja estava cancelada, -2 = nao encontrada
+int matricula_cancelar(int matricula_id)
+{
+    for (int i = 0; i < total_matriculas; i++)
+    {
+        if (matriculas[i].id == matricula_id)
+        {
+            if (matriculas[i].ativa == 0)
+            {
+                return -1; // ja esta cancelada
+            }
+            matriculas[i].ativa = 0;
+            return 0;
+        }
+    }
+    return -2; // nao encontrada
+}
+
+// quantas matriculas ja foram criadas (incluindo as canceladas)
+int matricula_total(void)
+{
+    return total_matriculas;
+}
+
+// dados da matricula que esta na posicao informada (0 ou "" se a posicao nao existe)
+int matricula_id(int posicao)
+{
+    if (posicao < 0 || posicao >= total_matriculas)
+        return 0;
+    return matriculas[posicao].id;
+}
+
+int matricula_aluno_id(int posicao)
+{
+    if (posicao < 0 || posicao >= total_matriculas)
+        return 0;
+    return matriculas[posicao].aluno_id;
+}
+
+int matricula_plano_id(int posicao)
+{
+    if (posicao < 0 || posicao >= total_matriculas)
+        return 0;
+    return matriculas[posicao].plano_id;
+}
+
+const char *matricula_data_inicio(int posicao)
+{
+    if (posicao < 0 || posicao >= total_matriculas)
+        return "";
+    return matriculas[posicao].data_inicio;
+}
+
+const char *matricula_data_fim(int posicao)
+{
+    if (posicao < 0 || posicao >= total_matriculas)
+        return "";
+    return matriculas[posicao].data_fim;
+}
+
+int matricula_ativa(int posicao)
+{
+    if (posicao < 0 || posicao >= total_matriculas)
+        return 0;
+    return matriculas[posicao].ativa;
+}

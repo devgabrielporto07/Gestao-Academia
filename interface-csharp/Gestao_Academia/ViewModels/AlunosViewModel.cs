@@ -47,9 +47,33 @@ public partial class AlunosViewModel : ViewModelBase
     [RelayCommand]
     private void Salvar()
     {
+        // nome e CPF são obrigatórios (mesma regra do C do Alfredo)
+        if (string.IsNullOrWhiteSpace(Nome) || string.IsNullOrWhiteSpace(Cpf))
+        {
+            Mensagem = TraduzirErro(Codigos.ERRO_INVALIDO);
+            return;
+        }
+
+        // validação do formato
+        if (!Formatador.CpfValido(Cpf))
+        {
+            Mensagem = "CPF invalido. Digite os 11 numeros (000.000.000-00).";
+            return;
+        }
+        if (Telefone.Trim() != "" && !Formatador.TelefoneValido(Telefone))
+        {
+            Mensagem = "Telefone invalido. Digite o DDD e o numero, ex.: (83) 99999-0000.";
+            return;
+        }
+
+        // sempre manda para o C no mesmo padrão (assim "11122233344" e "111.222.333-44"
+        // contam como o mesmo CPF na conferência de CPF repetido do Alfredo)
+        string cpf = Formatador.FormatarCpf(Cpf);
+        string telefone = Formatador.FormatarTelefone(Telefone);
+
         if (IdEmEdicao == 0)
         {
-            int resultado = _service.Cadastrar(Nome, Cpf, Telefone);
+            int resultado = _service.Cadastrar(Nome, cpf, telefone);
             if (resultado > 0)
             {
                 Mensagem = $"Aluno cadastrado com sucesso! ID gerado: {resultado}";
@@ -63,7 +87,7 @@ public partial class AlunosViewModel : ViewModelBase
         }
         else
         {
-            int resultado = _service.Editar(IdEmEdicao, Nome, Cpf, Telefone);
+            int resultado = _service.Editar(IdEmEdicao, Nome, cpf, telefone);
             if (resultado == Codigos.OK)
             {
                 Mensagem = "Dados do aluno atualizados com sucesso!";
@@ -76,6 +100,7 @@ public partial class AlunosViewModel : ViewModelBase
             }
         }
     }
+
 
     // 4 - Editar: leva o aluno selecionado para o formulário
     [RelayCommand]
@@ -167,6 +192,11 @@ public partial class AlunosViewModel : ViewModelBase
             return true;
 
         if (int.TryParse(busca, out int id) && aluno.Id == id)
+            return true;
+            
+        // CPF digitado sem pontos e traço também acha o aluno
+        string digitos = Formatador.SomenteDigitos(busca);
+        if (digitos.Length >= 3 && Formatador.SomenteDigitos(aluno.Cpf).Contains(digitos))
             return true;
 
         return aluno.Cpf.Contains(busca)
