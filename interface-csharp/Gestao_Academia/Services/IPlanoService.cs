@@ -3,11 +3,9 @@ using Gestao_Academia.Models;
 
 namespace Gestao_Academia.Services;
 
-public interface IAlunoService
+public interface IPlanoService
 {
-    List<AlunoItem> Listar();
-
-    int Cadastrar(string nome, string cpf, string telefone);
-
+    List<PlanoItem> Listar();
+    int Cadastrar(string nome, double valor, int duracaoMeses);
     int Remover(int id);
 }
