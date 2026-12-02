@@ -76,6 +76,28 @@ internal static class AcademiaNative
 
     [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
     public static extern int frequencia_minuto(int posicao);
+
+        // ----- pagamentos.c (Daniel) -----
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int pagamento_registrar(int id_aluno, int id_plano, int forma, int pago);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int pagamento_total();
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int pagamento_id_aluno(int id);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int pagamento_id_plano(int id);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern double pagamento_valor(int id);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int pagamento_forma(int id);
+
+    [DllImport(Biblioteca, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int pagamento_pago(int id);
     public static string Texto(IntPtr ponteiro)
     {
         return Marshal.PtrToStringUTF8(ponteiro) ?? "";

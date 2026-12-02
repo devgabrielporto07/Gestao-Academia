@@ -11,6 +11,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly IAlunoService _alunoService = new AlunoSericeNativo();               // alunos: C do Alfredo
     private readonly IPlanoService _planoService = new PlanoServiceNativo();              // planos: C do Porto
     private readonly IFrequenciaService _frequenciaService = new FrequenciaServiceNativo(); // frequência: C do Kaynan
+    private readonly IPagamentoService _pagamentoService = new PagamentoServiceNativo();  // pagamentos: C do Daniel
     private readonly PlanoAlunoService _planoDosAlunos = new();                           // quem tem qual plano
 
     [ObservableProperty]
@@ -29,8 +30,9 @@ public partial class MainViewModel : ViewModelBase
         {
             "Alunos" => new AlunosViewModel(_alunoService, _planoDosAlunos),
             "Planos" => new PlanosViewModel(_planoService, _alunoService, _planoDosAlunos),
+            "Pagamentos" => new PagamentosViewModel(_pagamentoService, _alunoService, _planoService, _planoDosAlunos),
             "Frequencia" => new FrequenciaViewModel(_frequenciaService, _alunoService, _planoDosAlunos),
-            _ => PaginaAtual   // sempre por último: página que ainda não existe, fica onde está
+            _ => PaginaAtual   // sempre por último
         };
     }
 }
