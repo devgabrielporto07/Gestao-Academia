@@ -12,3 +12,8 @@
 int planos(void);
 
 #endif
+
+// funcoes para a interface (devolvem os dados, sem printf/scanf)
+const char* plano_nome(int id);
+double plano_valor(int id);
+int plano_duracao(int id);
