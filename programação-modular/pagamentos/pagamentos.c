@@ -108,17 +108,22 @@ void listar_pagamentos(void) {
 
 // registra o pagamento e devolve o id dele (ou um codigo de erro negativo)
 // -1 = plano, forma ou "pago" invalido | -2 = aluno nao encontrado | -4 = limite atingido
-int pagamento_registrar(int id_aluno, int id_plano, int forma, int pago) {
-    if (total_pagamentos >= 100) {
+int pagamento_registrar(int id_aluno, int id_plano, int forma, int pago)
+{
+    if (total_pagamentos >= 100)
+    {
         return -4; // limite de pagamentos atingido
     }
-    if (aluno_existe_e_ativo(id_aluno) == 0) {
+    if (aluno_existe_e_ativo(id_aluno) == 0)
+    {
         return -2; // aluno nao encontrado
     }
-    if (plano_valor(id_plano) == 0) {
+    if (plano_valor(id_plano) == 0)
+    {
         return -1; // plano invalido
     }
-    if (forma < 1 || forma > 3 || (pago != 0 && pago != 1)) {
+    if (forma < 1 || forma > 3 || (pago != 0 && pago != 1))
+    {
         return -1; // forma ou "pago" invalido
     }
 
@@ -134,32 +139,43 @@ int pagamento_registrar(int id_aluno, int id_plano, int forma, int pago) {
 }
 
 // quantos pagamentos ja foram registrados
-int pagamento_total(void) {
+int pagamento_total(void)
+{
     return total_pagamentos;
 }
 
 // dados do pagamento pelo id (0 se o id nao existe)
-int pagamento_id_aluno(int id) {
-    if (id < 1 || id > total_pagamentos) return 0;
+int pagamento_id_aluno(int id)
+{
+    if (id < 1 || id > total_pagamentos)
+        return 0;
     return pagamentos[id - 1].id_aluno;
 }
 
-int pagamento_id_plano(int id) {
-    if (id < 1 || id > total_pagamentos) return 0;
+int pagamento_id_plano(int id)
+{
+    if (id < 1 || id > total_pagamentos)
+        return 0;
     return pagamentos[id - 1].id_plano;
 }
 
-double pagamento_valor(int id) {
-    if (id < 1 || id > total_pagamentos) return 0;
+double pagamento_valor(int id)
+{
+    if (id < 1 || id > total_pagamentos)
+        return 0;
     return pagamentos[id - 1].valor;
 }
 
-int pagamento_forma(int id) {
-    if (id < 1 || id > total_pagamentos) return 0;
+int pagamento_forma(int id)
+{
+    if (id < 1 || id > total_pagamentos)
+        return 0;
     return pagamentos[id - 1].forma;
 }
 
-int pagamento_pago(int id) {
-    if (id < 1 || id > total_pagamentos) return 0;
+int pagamento_pago(int id)
+{
+    if (id < 1 || id > total_pagamentos)
+        return 0;
     return pagamentos[id - 1].pago;
 }

@@ -3,7 +3,7 @@
 #include <string.h>
 #include "alunos.h"
 //vetor onde os alunos ficam salvos e o contador de cadastros
-Aluno alunos[1000];
+Aluno alunos[100];
 int total = 0; //conta quantos alunos existem no vetor 
 
 int aluno_existe_e_ativo(int id_busca) {
@@ -285,29 +285,6 @@ int aluno_total(void)
     return total;
 }
 
-// dados do aluno pelo id ("" se o id nao existe)
-const char *aluno_nome(int id)
-{
-    if (id < 1 || id > total)
-        return "";
-    return alunos[id - 1].nome;
-}
-
-const char *aluno_cpf(int id)
-{
-    if (id < 1 || id > total)
-        return "";
-    return alunos[id - 1].cpf;
-}
-
-const char *aluno_telefone(int id)
-{
-    if (id < 1 || id > total)
-        return "";
-    return alunos[id - 1].telefone;
-}
-
-
 // edita os dados do aluno (mesma regra do editar_aluno do menu)
 // 0 = deu certo, -1 = nome ou cpf vazio, -2 = nao achou, -3 = cpf de outro aluno
 int aluno_editar(int id, const char *nome, const char *cpf, const char *telefone)
@@ -342,4 +319,26 @@ int aluno_editar(int id, const char *nome, const char *cpf, const char *telefone
         }
     }
     return -2; // nao achou
+}
+
+// dados do aluno pelo id ("" se o id nao existe)
+const char *aluno_nome(int id)
+{
+    if (id < 1 || id > total)
+        return "";
+    return alunos[id - 1].nome;
+}
+
+const char *aluno_cpf(int id)
+{
+    if (id < 1 || id > total)
+        return "";
+    return alunos[id - 1].cpf;
+}
+
+const char *aluno_telefone(int id)
+{
+    if (id < 1 || id > total)
+        return "";
+    return alunos[id - 1].telefone;
 }
