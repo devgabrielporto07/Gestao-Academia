@@ -285,6 +285,42 @@ int aluno_total(void)
     return total;
 }
 
+// edita os dados do aluno (mesma regra do editar_aluno do menu)
+// 0 = deu certo, -1 = nome ou cpf vazio, -2 = nao achou, -3 = cpf de outro aluno
+int aluno_editar(int id, const char *nome, const char *cpf, const char *telefone)
+{
+    if (strlen(nome) == 0 || strlen(cpf) == 0)
+    {
+        return -1; // nome ou cpf vazio
+    }
+    for (int i = 0; i < total; i++)
+    {
+        if (alunos[i].ativo == 1 && alunos[i].id == id)
+        {
+            // o cpf novo nao pode ser de OUTRO aluno ativo (j != i)
+            for (int j = 0; j < total; j++)
+            {
+                if (j != i && alunos[j].ativo == 1 && strcmp(alunos[j].cpf, cpf) == 0)
+                {
+                    return -3; // cpf repetido
+                }
+            }
+
+            strncpy(alunos[i].nome, nome, sizeof(alunos[i].nome) - 1);
+            alunos[i].nome[sizeof(alunos[i].nome) - 1] = '\0';
+
+            strncpy(alunos[i].cpf, cpf, sizeof(alunos[i].cpf) - 1);
+            alunos[i].cpf[sizeof(alunos[i].cpf) - 1] = '\0';
+
+            strncpy(alunos[i].telefone, telefone, sizeof(alunos[i].telefone) - 1);
+            alunos[i].telefone[sizeof(alunos[i].telefone) - 1] = '\0';
+
+            return 0; // deu certo
+        }
+    }
+    return -2; // nao achou
+}
+
 // dados do aluno pelo id ("" se o id nao existe)
 const char *aluno_nome(int id)
 {
