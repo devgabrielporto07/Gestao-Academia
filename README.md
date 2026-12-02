@@ -33,7 +33,7 @@ gcc *.c -o academia
 
 ## Preview
 
-> Em breve: capturas de tela da versão de terminal e da interface gráfica.
+| ![Video-Interface](assets/interface-gestao-academia.gif)
 
 ## Tecnologias Utilizadas
 
