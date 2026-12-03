@@ -31,9 +31,8 @@ gcc *.c -o academia
 
 > Os comandos podem mudar conforme a estrutura de pastas evoluir.
 
-## Preview
-
-| ![Video-Interface](assets/interface-gestao-academia.gif)
+## Interface Preview
+ ![Video-Interface](assets/interface-gestao-academia.gif)
 
 ## Tecnologias Utilizadas
 
